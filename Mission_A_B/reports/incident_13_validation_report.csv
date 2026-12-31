@@ -1,0 +1,2 @@
+Incident_ID,Incident_Name,Severity,Affected_Records,Affected_Patient_IDs,Root_Cause,Action_Taken,Unsafe_Merges,Resolution_Status,Validation_Status
+INCIDENT_13,Patient Identity Collision,CRITICAL,24,12,Source patient IDs contain conflicting identity attributes,Blocked canonical mapping and isolated uncertain identities,0,CONTAINED_PENDING_REVIEW,PASS

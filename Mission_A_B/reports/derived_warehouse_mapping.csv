@@ -1,0 +1,4 @@
+Target_Table,Target_Column,Source,Rule
+Patient,canonical_patient_key,Patient identity resolution,Generate canonical patient key
+Patient_Cross_Reference,canonical_patient_key,patient_master.csv,Map source system and patient ID to canonical key
+Doctor,doctor_id,appointments.csv,Extract distinct valid doctor identifiers

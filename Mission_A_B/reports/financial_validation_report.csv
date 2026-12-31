@@ -1,0 +1,7 @@
+Dataset,Column,Negative_Values,Invalid_Numeric_Values,Missing_Values
+bills,consultation_charge,0,0,0
+bills,lab_charge,0,0,0
+bills,pharmacy_charge,0,0,0
+bills,discount,1,0,0
+bills,net_amount,0,0,0
+payments,amount,1,0,0

@@ -1,0 +1,11 @@
+Source_File,Target_Table,Business_Key,Business_Grain,Total_Source_Rows,Distinct_Business_Keys
+patient_master.csv,Patient,patient_id,One patient record per source patient identity,5272,5235
+appointments.csv,Appointment,appointment_id,One appointment per appointment ID,8530,8499
+visits.csv,Visit,visit_id,One hospital visit per visit ID,6500,6500
+lab_orders.csv,Lab_Order,lab_order_id,One laboratory test order per lab order ID,6500,6500
+prescriptions.csv,Prescription,prescription_id,One medicine prescription per prescription ID,7444,7429
+pharmacy_dispensing.csv,Pharmacy_Dispensing,dispense_id,One medicine dispensing event per dispense ID,7037,7037
+bills.csv,Bill,bill_id,One bill per bill ID,6515,6500
+payments.csv,Payment,payment_id,One payment transaction per payment ID,6863,6833
+admissions_discharge.csv,Admission,admission_id,One inpatient admission per admission ID,829,829
+department_master.csv,Department,department_id,One hospital department per department ID,9,9

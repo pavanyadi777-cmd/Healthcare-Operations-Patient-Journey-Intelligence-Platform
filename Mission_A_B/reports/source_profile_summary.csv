@@ -1,0 +1,11 @@
+Dataset,Rows,Columns,Missing_Values,Duplicate_Rows
+patient_master,5272,9,20,25
+appointments,8530,7,1,30
+visits,6500,9,1,0
+lab_orders,6500,8,226,0
+prescriptions,7444,6,0,15
+pharmacy_dispensing,7037,6,0,0
+bills,6515,10,0,15
+payments,6863,7,0,30
+admissions_discharge,829,7,52,0
+department_master,9,4,0,0

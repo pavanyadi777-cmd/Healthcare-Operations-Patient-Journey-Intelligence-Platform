@@ -1,0 +1,17 @@
+Dataset,Column,Missing_Dates,Invalid_Dates,Inconsistent_Formats
+patient_master,dob,0,0,15
+patient_master,registration_date,0,0,0
+patient_master,updated_at,0,0,0
+appointments,appointment_datetime,0,0,1
+visits,checkin_time,0,0,0
+visits,consultation_start,0,0,0
+visits,consultation_end,0,0,0
+lab_orders,ordered_at,0,0,0
+lab_orders,sample_collected_at,0,0,0
+lab_orders,result_ready_at,226,0,0
+prescriptions,prescribed_at,0,0,0
+pharmacy_dispensing,dispensed_at,0,0,0
+bills,bill_date,0,0,0
+payments,payment_datetime,0,0,0
+admissions_discharge,admitted_at,0,0,0
+admissions_discharge,discharged_at,52,0,0

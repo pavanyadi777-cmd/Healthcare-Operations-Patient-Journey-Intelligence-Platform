@@ -1,0 +1,3 @@
+dispense_id,prescription_id,medicine_code,dispensed_quantity,dispensed_at,dispense_status,_source_row,_source_file,Expected_Medicine_Code,Reason_Code,Severity,Action
+DP000101,UNKNOWN_RX,MED050,6,2026-11-27 12:56:00,DISPENSED,102,pharmacy_dispensing.csv,,PRESCRIPTION_NOT_FOUND,CRITICAL,QUARANTINE
+DP000102,RX000107,MED999,10,2026-11-27 12:57:00,DISPENSED,103,pharmacy_dispensing.csv,MED028,PRESCRIPTION_MEDICINE_MISMATCH,CRITICAL,QUARANTINE

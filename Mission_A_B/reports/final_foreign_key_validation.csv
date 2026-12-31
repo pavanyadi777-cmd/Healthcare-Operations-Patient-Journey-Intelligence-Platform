@@ -1,0 +1,10 @@
+Child_Dataset,Foreign_Key,Parent_Dataset,Invalid_References,Status
+appointments,department_id,department_master,0,PASS
+visits,department_id,department_master,0,PASS
+visits,appointment_id,appointments,0,PASS
+lab_orders,visit_id,visits,0,PASS
+prescriptions,visit_id,visits,0,PASS
+pharmacy_dispensing,prescription_id,prescriptions,0,PASS
+bills,visit_id,visits,0,PASS
+payments,bill_id,bills,0,PASS
+admissions_discharge,visit_id,visits,0,PASS

@@ -1,0 +1,11 @@
+Dataset,Total_Source_Records,No_Detected_Issues,Corrected_Proposed,Quarantined_Proposed,Unresolved,Rejected_Proposed,Total_Accounted,Difference,Reconciliation_Status
+patient_master,5272,5183,0,0,64,25,5272,0,PASS
+appointments,8530,0,8465,2,32,31,8530,0,PASS
+visits,6500,0,6495,4,1,0,6500,0,PASS
+lab_orders,6500,0,6499,1,0,0,6500,0,PASS
+prescriptions,7444,0,7412,2,15,15,7444,0,PASS
+pharmacy_dispensing,7037,0,7035,2,0,0,7037,0,PASS
+bills,6515,0,6482,3,15,15,6515,0,PASS
+payments,6863,0,6801,2,30,30,6863,0,PASS
+admissions_discharge,829,0,827,2,0,0,829,0,PASS
+department_master,9,9,0,0,0,0,9,0,PASS

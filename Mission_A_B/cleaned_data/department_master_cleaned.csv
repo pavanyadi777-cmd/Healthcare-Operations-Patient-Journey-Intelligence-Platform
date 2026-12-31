@@ -1,0 +1,10 @@
+department_id,department_name,department_type,active_flag,_source_row,_source_file
+D01,General Medicine,OPD,Y,2,department_master.csv
+D02,Cardiology,OPD,Y,3,department_master.csv
+D03,Orthopedics,OPD,Y,4,department_master.csv
+D04,Pediatrics,OPD,Y,5,department_master.csv
+D05,Dermatology,OPD,Y,6,department_master.csv
+D06,Emergency,Emergency,Y,7,department_master.csv
+D07,Internal Medicine,IPD,Y,8,department_master.csv
+D08,Surgery,IPD,Y,9,department_master.csv
+D09,Legacy Clinic,OPD,N,10,department_master.csv
