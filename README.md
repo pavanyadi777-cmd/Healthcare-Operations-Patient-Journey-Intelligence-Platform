@@ -1,301 +1,135 @@
-Healthcare Operations & Patient Journey Intelligence Platform
+# Healthcare Operations & Patient Journey Intelligence Platform
 
-1. Project Overview
+## 1. Project Overview
 
-The Healthcare Operations & Patient Journey Intelligence Platform is an end-to-end data engineering project built for the CarePoint Multi-Specialty Hospital Network (Day 10 Healthcare Data Engineering Hackathon).
+The **Healthcare Operations & Patient Journey Intelligence Platform** is a modular Python data engineering project designed to ingest, validate, cleanse, and reconcile operational healthcare data for the **CarePoint Multi-Specialty Hospital Network**.
 
-The platform processes fictitious operational healthcare data spanning patient registration, appointments, clinical visits, lab orders, prescriptions, pharmacy dispensing, billing, payments, and inpatient admissions/discharges. It focuses on building a modular Python ETL pipeline and a comprehensive Data Quality (DQ) & Quarantine framework to transform deliberately dirty raw CSV inputs into trusted, analytics-ready datasets.
+The project focuses on building a reliable ETL pipeline and Data Quality (DQ) framework capable of handling patient registrations, appointments, visits, lab orders, prescriptions, pharmacy dispensing, admissions/discharges, billing, and payments across multiple source systems.
 
-2. Project Objectives
+The solution demonstrates how structured modular Python engineering, quarantine-based data quality gates, and idempotent incident batch replay workflows transform intentionally dirty raw operational extracts into trusted, analytics-ready datasets.
 
-Build a modular, maintainable Python ETL architecture (extract, transform, load, incidents).
+## 2. Project Objectives
 
-Ingest the 10 initial CarePoint raw CSV datasets separately from the 5 post-load incident batches.
+- Build a modular, maintainable Python ETL pipeline (`extract`, `transform`, `load`, `incidents`).
+- Ingest the 10 initial CarePoint operational CSV datasets while keeping `incident_batches/` isolated from the initial load.
+- Disambiguate identities across source systems using composite keys (`source_system` + `patient_id` / `appointment_id` / `visit_id`).
+- Derive a clean `dim_doctor` dimension from distinct valid `(doctor_id, department_id)` pairs.
+- Detect, quarantine, and audit exact duplicates, null/blank keys, cross-source ID collisions, unknown departments, and corrupt numeric amounts.
+- Support post-load incident upserts, idempotent payment replay, and isolated failure/rollback testing.
+- Maintain clean version control, automated unit tests (`pytest`), and structured run logs (`dq_summary.jsonl`).
 
-Disambiguate cross-source entity identity using source_system alongside primary keys.
+## 3. Technology Stack
 
-Derive a clean Doctor dimension from valid (doctor_id, department_id) pairs embedded in appointments.
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Core modular ETL and DQ implementation |
+| pandas | Data ingestion, validation, transformation, and upserts |
+| PyYAML | Externalized pipeline keys, paths, and DQ rules (`config/pipeline.yaml`) |
+| pytest | Automated unit testing for DQ rules and incident replay |
+| Git and GitHub | Version control and team collaboration |
+| CSV and JSONL | Source data format, cleaned outputs, and DQ audit logs |
 
-Detect, quarantine, and audit deliberate data defects without silently corrupting downstream tables.
+## 4. Overall Architecture
 
-Support idempotent upserts, payment replay deduplication, and isolated failure/rollback testing for incident batches.
+The project follows a layered batch-processing and quarantine architecture.
 
-Establish automated unit tests using pytest to verify core DQ and incident rules.
+**Raw Batch CSVs → Extract → Transform & DQ Gate → Load (Outputs) / Quarantine & Audit Log**
 
-3. Technology Stack
+### Raw Layer (`data/raw/`)
+- Stores the 10 initial CarePoint CSV datasets (`UTF-8`, blank cells representing missing values).
+- Keeps raw inputs unchanged and strictly separate from post-load `incident_batches/`.
 
-Technology
+### Processing & DQ Layer (`src/etl/`, `src/dq/`)
+- Reads raw CSVs with `dtype=str` to preserve identifier integrity and prevent silent type coercion.
+- Removes exact duplicates, rejects null/blank primary keys, and flags cross-source patient ID collisions without auto-merging.
+- Derives `dim_doctor` by validating `(doctor_id, department_id)` pairs against `department_master.csv`.
+- Routes rejected and flagged records to `quarantine/` and records structured run metrics in `dq_summary.jsonl`.
 
-Purpose
+### Incident Replay Layer (`data/incident_batches/`, `src/etl/incidents.py`)
+- Runs separately **after** the initial batch completes.
+- Handles late lab results, bill corrections, incremental patient city updates, idempotent payment replays, and isolated corrupt-bill failure testing.
 
-Python 3.12
+### Output Layer (`outputs/`)
+- Stores cleaned, deduplicated, and post-incident updated tables ready for downstream analytics and reporting.
 
-Core programming language for ETL and DQ framework
+## 5. Dataset Scope (Initial Raw Batch)
 
-Pandas
+The initial raw batch consists of 10 operational CSV files (including deliberate data quality defects) spanning September–December 2026:
 
-Tabular data ingestion, transformation, validation, and deduplication
+| Dataset | Raw Row Count |
+|---|---:|
+| `patient_master.csv` | 5,272 |
+| `appointments.csv` | 8,530 |
+| `visits.csv` | 6,500 |
+| `lab_orders.csv` | 6,500 |
+| `prescriptions.csv` | 7,444 |
+| `pharmacy_dispensing.csv` | 7,037 |
+| `bills.csv` | 6,515 |
+| `payments.csv` | 6,863 |
+| `admissions_discharge.csv` | 829 |
+| `department_master.csv` | 9 |
 
-PyYAML
+## 6. Assigned Workstreams
 
-Externalized pipeline configuration (config/pipeline.yaml)
+| Workstream | Contribution |
+|---|---|
+| Modular Python ETL Pipeline | Built `extract.py`, `transform.py`, `load.py`, `incidents.py`, and CLI orchestrator `pipeline.py` configured via `config/pipeline.yaml` |
+| Data Quality (DQ) Framework | Built reusable checks (`checks.py`) and quarantine/audit logging (`quarantine.py`) with `dq_summary.jsonl` |
+| Incident Batch Handling | Implemented upsert-by-key logic, idempotent payment replay, and isolated non-numeric bill failure testing |
+| Testing & Version Control | Added `pytest` unit tests (`tests/test_dq_rules.py`) and pushed structured commits to GitHub |
 
-Pytest
+## 7. Incident Batch Workflows
 
-Automated unit testing for DQ rules and idempotent replays
+All 5 incident batches are executed separately after `--mode initial`:
 
-JSONL / CSV
+| Incident File | Processing Logic |
+|---|---|
+| `lab_orders_late_result.csv` | Upsert pending lab record by `lab_order_id` and `updated_at` |
+| `bills_correction.csv` | Upsert revised bill by `bill_id` and `updated_at` (with balance recalculation support) |
+| `patient_master_incremental.csv` | Update patient `city` using composite key `source_system + patient_id` and `updated_at` |
+| `payments_replay.csv` | Replay previously delivered payment rows idempotently (duplicates quarantined, no double-counting) |
+| `bills_failure_test.csv` | Isolated non-numeric amount test; corrupt rows quarantined without corrupting production outputs |
 
-Structured quarantine outputs and DQ run audit logging
+## 8. Data Quality and Validation
 
-Git & GitHub
+Implemented and targeted DQ validations include:
 
-Version control and collaborative repository management
+- Exact duplicate detection and removal (`WARN` quarantine).
+- Null or blank primary/composite key rejection (`ERROR` quarantine).
+- Cross-source `patient_id` collision detection without automatic merging (`WARN` quarantine).
+- Unknown `department_id` validation against `department_master.csv`.
+- Non-numeric amount detection and quarantine during failure testing (`ERROR` quarantine).
+- Idempotent `transaction_ref` deduplication during payment replay (`WARN` quarantine).
+- Structured JSONL audit logging (`quarantine/dq_summary.jsonl`) with UTC timestamps, rule names, severities, and row counts.
 
-4. Overall Architecture
+## 9. Repository Structure
 
-The pipeline follows a clear, layered data flow separating initial raw ingestion from post-load incident processing:
-
-Raw CSVs (data/raw/) → Extract (dtype=str) → Transform & DQ Checks → Clean Outputs (outputs/)
-                                                   ↓
-                                    Quarantine & Audit Logs (quarantine/)
-
-Incident Batches (data/incident_batches/) → Isolated Incident Runner → Upsert / Idempotent Replay / Quarantine
-
-Raw Layer (data/raw/)
-
-Stores the 10 initial CarePoint CSV files (UTF-8 encoded, synthetic INR amounts, dates spanning Sep–Dec 2026).
-
-Preserves original identifiers using dtype=str during extraction to prevent formatting loss.
-
-Deliberately excludes incident_batches/ from the initial load.
-
-Transformation & Data Quality Layer (src/etl/, src/dq/)
-
-Removes exact duplicates and routes blank/null primary keys to quarantine.
-
-Flags cross-source patient_id collisions across source_system values without auto-merging.
-
-Validates department_id values against department_master.csv when deriving dim_doctor.
-
-Logs every rejected/suspect record with table name, rule name, severity (WARN/ERROR), and UTC timestamp.
-
-Output Layer (outputs/)
-
-Stores cleaned, deduplicated tables ready for downstream analytics and reporting.
-
-Includes derived dim_doctor.csv built from valid distinct (doctor_id, department_id) pairs.
-
-5. Initial Dataset Scope
-
-File
-
-Raw Row Count
-
-Notes
-
-patient_master.csv
-
-5,272
-
-Disambiguated by source_system + patient_id
-
-appointments.csv
-
-8,530
-
-Source for derived dim_doctor
-
-visits.csv
-
-6,500
-
-Disambiguated by source_system + visit_id
-
-lab_orders.csv
-
-6,500
-
-Keyed by lab_order_id
-
-prescriptions.csv
-
-7,444
-
-Medication orders
-
-pharmacy_dispensing.csv
-
-7,037
-
-Dispensed quantities (includes under/over dispensing)
-
-bills.csv
-
-6,515
-
-Keyed by bill_id
-
-payments.csv
-
-6,863
-
-Keyed by transaction_ref
-
-admissions_discharge.csv
-
-829
-
-Inpatient admission & discharge events
-
-department_master.csv
-
-9
-
-Reference table for valid departments
-
-6. Assigned Engineering Workstreams
-
-Workstream
-
-Contribution
-
-Modular Python ETL Pipeline
-
-Built clean separation of extract.py, transform.py, load.py, incidents.py, and CLI orchestrator pipeline.py configured via config/pipeline.yaml.
-
-Data Quality & Quarantine Framework
-
-Implemented reusable rule checks (checks.py), a QuarantineManager (quarantine.py) writing rule-scoped CSVs and dq_summary.jsonl, and pytest unit tests.
-
-7. Data Quality Conditions Covered
-
-The CarePoint raw dataset contains deliberate operational defects. This framework targets:
-
-Exact duplicate records across core entities.
-
-Null or blank primary/composite keys.
-
-Cross-source patient_id collisions (flagged for review, never auto-merged).
-
-Unknown or inactive department_id references during dim_doctor derivation.
-
-Duplicate transaction_ref entries on payment replays.
-
-Non-numeric / corrupt bill amounts (bills_failure_test.csv) isolated and quarantined.
-
-Planned/extensible rules: admission/discharge chronology validation, bill arithmetic mismatch checks, negative payment detection, and multi-attribute patient alias candidate matching.
-
-8. Incident Batch Handling
-
-Incident batches are executed separately after the initial raw load using --mode incident --batch <name>:
-
-Incident File
-
-Processing Strategy
-
-lab_orders_late_result.csv
-
-Upsert pending lab orders by lab_order_id ordered by updated_at.
-
-bills_correction.csv
-
-Upsert revised bills by bill_id ordered by updated_at (with balance recalculation).
-
-patient_master_incremental.csv
-
-Update patient city by source_system + patient_id ordered by updated_at.
-
-payments_replay.csv
-
-Idempotent replay using transaction_ref; duplicates are quarantined to prevent double counting.
-
-bills_failure_test.csv
-
-Isolated failure/rollback exercise; corrupt non-numeric amounts are quarantined cleanly.
-
-9. How to Run
-
-1. Install Dependencies & Run Tests
-
-pip install -r requirements.txt
-PYTHONPATH=. pytest -q
-
-
-2. Place Dataset Files
-
-Copy the 10 initial CSVs into data/raw/
-
-Copy the 5 incident batch CSVs into data/incident_batches/
-
-3. Run Initial Batch Load
-
-PYTHONPATH=. python3 -m src.pipeline --mode initial
-
-
-4. Run Incident Batches (Post-Load)
-
-for b in lab_orders_late_result bills_correction patient_master_incremental payments_replay bills_failure_test; do
-  PYTHONPATH=. python3 -m src.pipeline --mode incident --batch "$b"
-done
-
-
-10. Repository Structure
-
+```text
 Healthcare-Operations-Patient-Journey-Intelligence-Platform/
-├── config/
-│   └── pipeline.yaml           # Paths, keys, and DQ thresholds
-├── data/
-│   ├── raw/                    # Initial 10 raw CSVs (gitignored)
-│   └── incident_batches/       # 5 incident batch CSVs (gitignored)
-├── docs/                       # Hackathon reference documentation
-├── outputs/                    # Cleaned tables & dim_doctor (gitignored)
-├── quarantine/                 # Rejected rows & dq_summary.jsonl (gitignored)
-├── src/
-│   ├── etl/
-│   │   ├── extract.py          # Config & raw CSV extraction (dtype=str)
-│   │   ├── transform.py        # Deduplication, collisions, dim_doctor
-│   │   ├── load.py             # Output writer
-│   │   └── incidents.py        # Upserts, idempotent replay, failure test
-│   ├── dq/
-│   │   ├── checks.py           # Reusable DQ validation rules
-│   │   └── quarantine.py       # QuarantineManager & JSONL audit logger
-│   └── pipeline.py             # CLI entrypoint (--mode initial | incident)
-├── tests/
-│   └── test_dq_rules.py        # Unit tests for DQ & replay idempotency
+│
 ├── .gitignore
+├── README.md
 ├── requirements.txt
-└── README.md
-
-
-11. Implementation Notes & Limitations
-
-All data is synthetic, fictitious operational data (random seed 20261230); tokens do not represent real names or phone numbers.
-
-Raw CSVs, generated outputs, and quarantine artifacts are excluded from Git via .gitignore to keep the repository lightweight.
-
-Incident batch execution is demonstrated via controlled CLI batch commands rather than a continuously deployed streaming service.
-
-12. Learning Outcomes
-
-Designing modular, config-driven Python ETL pipelines.
-
-Separating initial raw ingestion from post-load incident replays and upserts.
-
-Handling cross-source identity collisions safely without blind auto-merging.
-
-Building audit-friendly quarantine workflows with JSONL summary logging.
-
-Verifying idempotency and failure isolation with pytest.
-
-13. Conclusion
-
-The Healthcare Operations & Patient Journey Intelligence Platform demonstrates a structured, auditable approach to cleaning and operationalizing messy multi-source healthcare data using modular Python ETL and automated Data Quality controls.
-
-Project Type: Team Data Engineering Hackathon Project (Day 10)
-
-Domain: Healthcare Operations & Patient Journey Analytics
-
-Tech Stack: Python, Pandas, PyYAML, Pytest
-
-Version Control: GitHub
+├── config/
+│   └── pipeline.yaml
+├── data/
+│   ├── raw/                  # Initial 10 CSV files (gitignored)
+│   └── incident_batches/     # 5 incident batch CSVs (gitignored)
+├── docs/
+├── outputs/                  # Cleaned tables generated by pipeline (gitignored)
+├── quarantine/               # Rejected rows & dq_summary.jsonl (gitignored)
+├── src/
+│   ├── __init__.py
+│   ├── pipeline.py
+│   ├── dq/
+│   │   ├── __init__.py
+│   │   ├── checks.py
+│   │   └── quarantine.py
+│   └── etl/
+│       ├── __init__.py
+│       ├── extract.py
+│       ├── transform.py
+│       ├── load.py
+│       └── incidents.py
+└── tests/
+    └── test_dq_rules.py
