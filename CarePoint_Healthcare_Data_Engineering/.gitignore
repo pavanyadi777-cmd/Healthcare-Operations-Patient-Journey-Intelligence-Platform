@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+.DS_Store
+*.pyc
+
+# Healthcare source data - do not upload
+data/
+*.csv
+
+# Screenshots may contain patient information
+screenshots/
+
+# Generated files
+*.log
+!documentation/data_quality_report.csv
