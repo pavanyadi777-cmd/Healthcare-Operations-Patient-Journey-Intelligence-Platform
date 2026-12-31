@@ -1,0 +1,8 @@
+Rule_ID,Condition,Decision
+R01,All original source fields match,EXACT_DUPLICATE
+R02,Name token + DOB + phone token + gender,HIGH_CONFIDENCE_MATCH
+R03,Same patient ID with conflicting identity attributes,IDENTITY_COLLISION
+R04,Same name and DOB with different or missing phone,UNRESOLVED
+R05,Only name matches,NAME_ONLY_NO_MERGE
+R06,Incomplete or invalid identity attributes,UNRESOLVED
+MISSING_PATIENT_ID,Source patient identifier is missing,UNRESOLVED

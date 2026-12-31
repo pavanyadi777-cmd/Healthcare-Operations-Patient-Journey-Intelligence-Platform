@@ -1,0 +1,11 @@
+Dataset,Corrected,Quarantined,Unresolved,Rejected,Total_Affected
+patient_master,0,0,64,25,89
+appointments,8465,2,32,31,8530
+visits,6495,4,1,0,6500
+lab_orders,6499,1,0,0,6500
+prescriptions,7412,2,15,15,7444
+pharmacy_dispensing,7035,2,0,0,7037
+bills,6482,3,15,15,6515
+payments,6801,2,30,30,6863
+admissions_discharge,827,2,0,0,829
+department_master,0,0,0,0,0

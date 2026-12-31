@@ -1,0 +1,13 @@
+Child_Dataset,Foreign_Key,Parent_Dataset,Required,Missing_References,Invalid_References
+appointments,patient_id,patient_master,True,0,1
+appointments,department_id,department_master,True,0,1
+visits,patient_id,patient_master,True,0,1
+visits,appointment_id,appointments,False,1,2
+visits,department_id,department_master,True,0,0
+lab_orders,visit_id,visits,True,0,1
+prescriptions,visit_id,visits,True,0,1
+pharmacy_dispensing,prescription_id,prescriptions,True,0,1
+bills,visit_id,visits,True,0,1
+payments,bill_id,bills,True,0,1
+admissions_discharge,patient_id,patient_master,True,0,0
+admissions_discharge,visit_id,visits,True,0,1

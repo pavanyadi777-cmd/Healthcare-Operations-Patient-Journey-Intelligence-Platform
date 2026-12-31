@@ -1,0 +1,13 @@
+Dataset,Foreign_Key,Parent_Dataset,Total_Records,Valid_References,Invalid_References,Optional_Missing
+appointments,patient_id,canonical_patient_master,8530,8506,24,0
+visits,patient_id,canonical_patient_master,6500,6483,17,0
+admissions_discharge,patient_id,canonical_patient_master,829,828,1,0
+appointments,department_id,department_master,8530,8529,1,0
+visits,appointment_id,appointments,6500,6497,2,1
+visits,department_id,department_master,6500,6500,0,0
+lab_orders,visit_id,visits,6500,6499,1,0
+prescriptions,visit_id,visits,7444,7443,1,0
+pharmacy_dispensing,prescription_id,prescriptions,7037,7036,1,0
+bills,visit_id,visits,6515,6514,1,0
+payments,bill_id,bills,6863,6862,1,0
+admissions_discharge,visit_id,visits,829,828,1,0

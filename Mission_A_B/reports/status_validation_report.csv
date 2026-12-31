@@ -1,0 +1,9 @@
+Dataset,Status_Column,Missing_Status,Inconsistent_Status,Unexpected_Status,Unexpected_Values
+appointments,status,0,8529,1,INVALID_STATUS
+visits,visit_status,0,6500,0,
+lab_orders,lab_status,0,6500,0,
+prescriptions,prescription_status,0,7444,0,
+pharmacy_dispensing,dispense_status,0,7037,0,
+bills,bill_status,0,6515,0,
+payments,payment_status,0,6863,0,
+admissions_discharge,discharge_status,0,829,0,

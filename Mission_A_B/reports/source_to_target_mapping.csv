@@ -1,0 +1,74 @@
+Source_File,Source_Column,Source_Data_Type,Target_Table,Target_Column,Target_Data_Type,Key_Role,Transformation_Rule,Business_Grain
+patient_master.csv,patient_id,str,Patient,patient_id,VARCHAR(50),SOURCE BUSINESS KEY,Standardize source ID and resolve canonical patient identity,One patient record per source patient identity
+patient_master.csv,name_token,str,Patient,name_token,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One patient record per source patient identity
+patient_master.csv,dob,str,Patient,dob,DATE,ATTRIBUTE,Standardize to YYYY-MM-DD,One patient record per source patient identity
+patient_master.csv,gender_code,str,Patient,gender_code,VARCHAR(20),ATTRIBUTE,Trim and standardize code,One patient record per source patient identity
+patient_master.csv,phone_token,str,Patient,phone_token,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One patient record per source patient identity
+patient_master.csv,city,str,Patient,city,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One patient record per source patient identity
+patient_master.csv,registration_date,str,Patient,registration_date,DATE,ATTRIBUTE,Standardize to YYYY-MM-DD,One patient record per source patient identity
+patient_master.csv,updated_at,str,Patient,updated_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One patient record per source patient identity
+patient_master.csv,source_system,str,Patient,source_system,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One patient record per source patient identity
+appointments.csv,appointment_id,str,Appointment,appointment_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One appointment per appointment ID
+appointments.csv,patient_id,str,Appointment,patient_id,VARCHAR(50),REFERENCE / IDENTIFIER,Standardize source ID and resolve canonical patient identity,One appointment per appointment ID
+appointments.csv,department_id,str,Appointment,department_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One appointment per appointment ID
+appointments.csv,doctor_id,str,Appointment,doctor_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One appointment per appointment ID
+appointments.csv,appointment_datetime,str,Appointment,appointment_datetime,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One appointment per appointment ID
+appointments.csv,status,str,Appointment,status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One appointment per appointment ID
+appointments.csv,source_system,str,Appointment,source_system,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One appointment per appointment ID
+visits.csv,visit_id,str,Visit,visit_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One hospital visit per visit ID
+visits.csv,appointment_id,str,Visit,appointment_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One hospital visit per visit ID
+visits.csv,patient_id,str,Visit,patient_id,VARCHAR(50),REFERENCE / IDENTIFIER,Standardize source ID and resolve canonical patient identity,One hospital visit per visit ID
+visits.csv,department_id,str,Visit,department_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One hospital visit per visit ID
+visits.csv,checkin_time,str,Visit,checkin_time,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One hospital visit per visit ID
+visits.csv,consultation_start,str,Visit,consultation_start,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One hospital visit per visit ID
+visits.csv,consultation_end,str,Visit,consultation_end,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One hospital visit per visit ID
+visits.csv,visit_status,str,Visit,visit_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One hospital visit per visit ID
+visits.csv,source_system,str,Visit,source_system,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One hospital visit per visit ID
+lab_orders.csv,lab_order_id,str,Lab_Order,lab_order_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One laboratory test order per lab order ID
+lab_orders.csv,visit_id,str,Lab_Order,visit_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One laboratory test order per lab order ID
+lab_orders.csv,test_code,str,Lab_Order,test_code,VARCHAR(50),ATTRIBUTE,Trim and standardize code,One laboratory test order per lab order ID
+lab_orders.csv,ordered_at,str,Lab_Order,ordered_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One laboratory test order per lab order ID
+lab_orders.csv,sample_collected_at,str,Lab_Order,sample_collected_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One laboratory test order per lab order ID
+lab_orders.csv,result_ready_at,str,Lab_Order,result_ready_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One laboratory test order per lab order ID
+lab_orders.csv,lab_status,str,Lab_Order,lab_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One laboratory test order per lab order ID
+lab_orders.csv,updated_at,str,Lab_Order,updated_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One laboratory test order per lab order ID
+prescriptions.csv,prescription_id,str,Prescription,prescription_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One medicine prescription per prescription ID
+prescriptions.csv,visit_id,str,Prescription,visit_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One medicine prescription per prescription ID
+prescriptions.csv,medicine_code,str,Prescription,medicine_code,VARCHAR(50),ATTRIBUTE,Trim and standardize code,One medicine prescription per prescription ID
+prescriptions.csv,prescribed_quantity,str,Prescription,prescribed_quantity,INT,ATTRIBUTE,Convert to integer and validate quantity,One medicine prescription per prescription ID
+prescriptions.csv,prescribed_at,str,Prescription,prescribed_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One medicine prescription per prescription ID
+prescriptions.csv,prescription_status,str,Prescription,prescription_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One medicine prescription per prescription ID
+pharmacy_dispensing.csv,dispense_id,str,Pharmacy_Dispensing,dispense_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One medicine dispensing event per dispense ID
+pharmacy_dispensing.csv,prescription_id,str,Pharmacy_Dispensing,prescription_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One medicine dispensing event per dispense ID
+pharmacy_dispensing.csv,medicine_code,str,Pharmacy_Dispensing,medicine_code,VARCHAR(50),ATTRIBUTE,Trim and standardize code,One medicine dispensing event per dispense ID
+pharmacy_dispensing.csv,dispensed_quantity,str,Pharmacy_Dispensing,dispensed_quantity,INT,ATTRIBUTE,Convert to integer and validate quantity,One medicine dispensing event per dispense ID
+pharmacy_dispensing.csv,dispensed_at,str,Pharmacy_Dispensing,dispensed_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One medicine dispensing event per dispense ID
+pharmacy_dispensing.csv,dispense_status,str,Pharmacy_Dispensing,dispense_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One medicine dispensing event per dispense ID
+bills.csv,bill_id,str,Bill,bill_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One bill per bill ID
+bills.csv,visit_id,str,Bill,visit_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One bill per bill ID
+bills.csv,bill_date,str,Bill,bill_date,DATE,ATTRIBUTE,Standardize to YYYY-MM-DD,One bill per bill ID
+bills.csv,consultation_charge,str,Bill,consultation_charge,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One bill per bill ID
+bills.csv,lab_charge,str,Bill,lab_charge,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One bill per bill ID
+bills.csv,pharmacy_charge,str,Bill,pharmacy_charge,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One bill per bill ID
+bills.csv,discount,str,Bill,discount,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One bill per bill ID
+bills.csv,net_amount,str,Bill,net_amount,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One bill per bill ID
+bills.csv,bill_status,str,Bill,bill_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One bill per bill ID
+bills.csv,updated_at,str,Bill,updated_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One bill per bill ID
+payments.csv,payment_id,str,Payment,payment_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One payment transaction per payment ID
+payments.csv,bill_id,str,Payment,bill_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One payment transaction per payment ID
+payments.csv,payment_datetime,str,Payment,payment_datetime,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One payment transaction per payment ID
+payments.csv,amount,str,Payment,amount,"DECIMAL(12,2)",ATTRIBUTE,Convert to decimal and validate financial values,One payment transaction per payment ID
+payments.csv,payment_mode,str,Payment,payment_mode,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One payment transaction per payment ID
+payments.csv,payment_status,str,Payment,payment_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One payment transaction per payment ID
+payments.csv,transaction_reference,str,Payment,transaction_reference,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One payment transaction per payment ID
+admissions_discharge.csv,admission_id,str,Admission,admission_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One inpatient admission per admission ID
+admissions_discharge.csv,patient_id,str,Admission,patient_id,VARCHAR(50),REFERENCE / IDENTIFIER,Standardize source ID and resolve canonical patient identity,One inpatient admission per admission ID
+admissions_discharge.csv,visit_id,str,Admission,visit_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One inpatient admission per admission ID
+admissions_discharge.csv,ward_id,str,Admission,ward_id,VARCHAR(50),REFERENCE / IDENTIFIER,Trim spaces and standardize identifier,One inpatient admission per admission ID
+admissions_discharge.csv,admitted_at,str,Admission,admitted_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One inpatient admission per admission ID
+admissions_discharge.csv,discharged_at,str,Admission,discharged_at,DATETIME,ATTRIBUTE,Standardize to YYYY-MM-DD HH:MM:SS,One inpatient admission per admission ID
+admissions_discharge.csv,discharge_status,str,Admission,discharge_status,VARCHAR(30),ATTRIBUTE,Normalize using approved status mapping,One inpatient admission per admission ID
+department_master.csv,department_id,str,Department,department_id,VARCHAR(50),SOURCE BUSINESS KEY,Trim spaces and standardize identifier,One hospital department per department ID
+department_master.csv,department_name,str,Department,department_name,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One hospital department per department ID
+department_master.csv,department_type,str,Department,department_type,VARCHAR(255),ATTRIBUTE,Trim whitespace and handle missing values,One hospital department per department ID
+department_master.csv,active_flag,str,Department,active_flag,BOOLEAN,ATTRIBUTE,Convert valid source flags to Boolean,One hospital department per department ID

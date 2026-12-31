@@ -1,0 +1,3 @@
+bill_id,visit_id,bill_date,consultation_charge,lab_charge,pharmacy_charge,discount,net_amount,bill_status,updated_at,gross_amount,expected_net_amount,difference
+B000101,V000101,2026-09-13,400,800,1022,50,2672,Issued,2026-09-13 16:26:00,2222,2172,500
+B000103,V000103,2026-09-27,500,300,870,-20,1570,Issued,2026-09-27 11:47:00,1670,1690,-120

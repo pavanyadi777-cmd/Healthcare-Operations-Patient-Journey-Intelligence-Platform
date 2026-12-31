@@ -1,0 +1,8 @@
+Dataset,Source_Row,Column,Original_Value,Reason_Code
+patient_master,402,dob,08/03/1970,AMBIGUOUS_DATE_FORMAT
+patient_master,405,dob,01/04/2012,AMBIGUOUS_DATE_FORMAT
+patient_master,406,dob,07/11/2014,AMBIGUOUS_DATE_FORMAT
+patient_master,409,dob,05/02/1992,AMBIGUOUS_DATE_FORMAT
+patient_master,410,dob,12/08/1946,AMBIGUOUS_DATE_FORMAT
+patient_master,413,dob,06/08/1973,AMBIGUOUS_DATE_FORMAT
+patient_master,415,dob,01/07/1995,AMBIGUOUS_DATE_FORMAT

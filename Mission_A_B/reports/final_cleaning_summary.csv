@@ -1,0 +1,11 @@
+Dataset,Source_Records,Accepted_Records,Quarantined_Records,Difference,Acceptance_Percentage,Validation_Status
+patient_master,5272,5216,56,0,98.94,PASS
+appointments,8530,8472,58,0,99.32,PASS
+visits,6500,6476,24,0,99.63,PASS
+lab_orders,6500,6478,22,0,99.66,PASS
+prescriptions,7444,7402,42,0,99.44,PASS
+pharmacy_dispensing,7037,7008,29,0,99.59,PASS
+bills,6515,6476,39,0,99.4,PASS
+payments,6863,6804,59,0,99.14,PASS
+admissions_discharge,829,826,3,0,99.64,PASS
+department_master,9,9,0,0,100.0,PASS
