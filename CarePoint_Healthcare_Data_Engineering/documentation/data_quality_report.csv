@@ -1,0 +1,11 @@
+Dataset,Total Records,Missing Values,Duplicate Rows,Duplicate IDs
+admissions_discharge.csv,829,52,0,0
+appointments.csv,8530,1,30,30
+bills.csv,6515,0,15,15
+department_master.csv,9,0,0,0
+lab_orders.csv,6500,226,0,0
+patient_master.csv,5272,20,25,37
+payments.csv,6863,0,30,30
+pharmacy_dispensing.csv,7037,0,0,0
+prescriptions.csv,7444,0,15,15
+visits.csv,6500,1,0,0
