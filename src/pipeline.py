@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import pandas as pd
 from src.dq.quarantine import QuarantineManager
 from src.etl.extract import extract_initial_batch, load_config, read_csv_raw
 from src.etl.incidents import replay_payments_idempotent, run_bills_failure_test, upsert_by_keys
@@ -12,9 +13,12 @@ from src.etl.transform import clean_table, derive_dim_doctor, detect_cross_sourc
 def run_initial(cfg: dict) -> None:
     qm = QuarantineManager(cfg["paths"]["quarantine_dir"])
     raw = extract_initial_batch(cfg["paths"]["raw_dir"])
-    keys = cfg["keys"]
+    if not raw:
+        raise FileNotFoundError(f"No initial CSVs found in {cfg['paths']['raw_dir']}")
 
-    cleaned = {}
+    keys = cfg["keys"]
+    cleaned: dict[str, pd.DataFrame] = {}
+
     for name, df in raw.items():
         if name == "department_master":
             cleaned[name] = df.drop_duplicates().copy()
@@ -35,11 +39,9 @@ def run_initial(cfg: dict) -> None:
         else:
             cleaned[name] = df.drop_duplicates().copy()
 
-    cleaned["dim_doctor"] = derive_dim_doctor(
-        raw.get("appointments", cleaned.get("appointments", raw["department_master"].iloc[0:0])),
-        cleaned.get("department_master", raw["department_master"].iloc[0:0]),
-        qm,
-    )
+    appts = cleaned.get("appointments", raw.get("appointments", pd.DataFrame(columns=["doctor_id", "department_id"])))
+    depts = cleaned.get("department_master", raw.get("department_master", pd.DataFrame(columns=["department_id"])))
+    cleaned["dim_doctor"] = derive_dim_doctor(appts, depts, qm)
 
     save_outputs(cleaned, cfg["paths"]["output_dir"])
     qm.write_summary()
