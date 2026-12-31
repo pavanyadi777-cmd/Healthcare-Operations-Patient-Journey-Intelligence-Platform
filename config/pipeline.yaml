@@ -1,0 +1,18 @@
+paths:
+  raw_dir: data/raw
+  incident_dir: data/incident_batches
+  quarantine_dir: quarantine
+  output_dir: outputs
+
+keys:
+  patient: [source_system, patient_id]
+  appointment: [source_system, appointment_id]
+  visit: [source_system, visit_id]
+  doctor: [doctor_id, department_id]
+  lab_order: [lab_order_id]
+  bill: [bill_id]
+  payment_ref: [transaction_ref]
+
+dq:
+  allowed_payment_statuses: [SUCCESS, COMPLETED, PARTIAL, FAILED]
+  bill_tolerance_inr: 0.01
