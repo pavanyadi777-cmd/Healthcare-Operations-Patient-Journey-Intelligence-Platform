@@ -1,135 +1,299 @@
-# Healthcare Operations & Patient Journey Intelligence Platform
+# Healthcare Operations – Patient Journey Intelligence Platform
+
+## An End-to-End Healthcare Data Engineering and Business Intelligence Project
 
 ## 1. Project Overview
 
-The **Healthcare Operations & Patient Journey Intelligence Platform** is a modular Python data engineering project designed to ingest, validate, cleanse, and reconcile operational healthcare data for the **CarePoint Multi-Specialty Hospital Network**.
+The Healthcare Operations – Patient Journey Intelligence Platform is an end-to-end data engineering and analytics solution designed to transform raw healthcare operational data into structured, reliable, and meaningful insights.
 
-The project focuses on building a reliable ETL pipeline and Data Quality (DQ) framework capable of handling patient registrations, appointments, visits, lab orders, prescriptions, pharmacy dispensing, admissions/discharges, billing, and payments across multiple source systems.
-
-The solution demonstrates how structured modular Python engineering, quarantine-based data quality gates, and idempotent incident batch replay workflows transform intentionally dirty raw operational extracts into trusted, analytics-ready datasets.
+The platform integrates healthcare datasets, performs data profiling and cleaning, resolves patient identities, builds a relational MySQL data warehouse, automates ETL workflows, analyzes patient journeys, and generates business intelligence insights through SQL analytics and management dashboards.
 
 ## 2. Project Objectives
 
-- Build a modular, maintainable Python ETL pipeline (`extract`, `transform`, `load`, `incidents`).
-- Ingest the 10 initial CarePoint operational CSV datasets while keeping `incident_batches/` isolated from the initial load.
-- Disambiguate identities across source systems using composite keys (`source_system` + `patient_id` / `appointment_id` / `visit_id`).
-- Derive a clean `dim_doctor` dimension from distinct valid `(doctor_id, department_id)` pairs.
-- Detect, quarantine, and audit exact duplicates, null/blank keys, cross-source ID collisions, unknown departments, and corrupt numeric amounts.
-- Support post-load incident upserts, idempotent payment replay, and isolated failure/rollback testing.
-- Maintain clean version control, automated unit tests (`pytest`), and structured run logs (`dq_summary.jsonl`).
+- Profile and understand healthcare source datasets.
+- Clean inconsistent and duplicate healthcare records.
+- Perform patient identity resolution.
+- Design and implement a relational healthcare data warehouse.
+- Develop modular Python ETL workflows.
+- Analyze patient journeys and reconcile healthcare records.
+- Implement a data quality validation framework.
+- Generate healthcare business intelligence using SQL.
+- Develop management dashboards for operational monitoring.
 
 ## 3. Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python 3.12 | Core modular ETL and DQ implementation |
-| pandas | Data ingestion, validation, transformation, and upserts |
-| PyYAML | Externalized pipeline keys, paths, and DQ rules (`config/pipeline.yaml`) |
-| pytest | Automated unit testing for DQ rules and incident replay |
-| Git and GitHub | Version control and team collaboration |
-| CSV and JSONL | Source data format, cleaned outputs, and DQ audit logs |
+| Python | Data processing and ETL development |
+| Pandas | Data profiling and transformation |
+| MySQL | Relational healthcare data warehouse |
+| SQL | Data analysis and business intelligence |
+| Git & GitHub | Version control and collaboration |
+| BI / Dashboard Tools | Management reporting and visualization |
 
-## 4. Overall Architecture
+## 4. Project Architecture
 
-The project follows a layered batch-processing and quarantine architecture.
+```text
+Healthcare Source Data
+        |
+        v
+Source Profiling and Data Discovery
+        |
+        v
+Data Cleaning and Patient Identity Resolution
+        |
+        v
+MySQL Healthcare Data Warehouse
+        |
+        v
+Modular Python ETL Pipeline
+        |
+        v
+Patient Journey and Reconciliation
+        |
+        v
+Data Quality Framework
+        |
+        v
+SQL Business Intelligence
+        |
+        v
+Management Dashboard
+        |
+        v
+Healthcare Operational Insights
+```
 
-**Raw Batch CSVs → Extract → Transform & DQ Gate → Load (Outputs) / Quarantine & Audit Log**
+## 5. Mission-Wise Implementation
 
-### Raw Layer (`data/raw/`)
-- Stores the 10 initial CarePoint CSV datasets (`UTF-8`, blank cells representing missing values).
-- Keeps raw inputs unchanged and strictly separate from post-load `incident_batches/`.
+### Mission A – Source Profiling and Data Discovery
+- Explore healthcare source datasets.
+- Analyze data structures, columns, and record counts.
+- Identify missing values and duplicate records.
+- Understand source data characteristics.
 
-### Processing & DQ Layer (`src/etl/`, `src/dq/`)
-- Reads raw CSVs with `dtype=str` to preserve identifier integrity and prevent silent type coercion.
-- Removes exact duplicates, rejects null/blank primary keys, and flags cross-source patient ID collisions without auto-merging.
-- Derives `dim_doctor` by validating `(doctor_id, department_id)` pairs against `department_master.csv`.
-- Routes rejected and flagged records to `quarantine/` and records structured run metrics in `dq_summary.jsonl`.
+### Mission B – Cleaning and Patient Identity Resolution
+- Clean inconsistent healthcare records.
+- Handle missing and invalid values.
+- Identify duplicate patient records.
+- Improve patient identity consistency.
 
-### Incident Replay Layer (`data/incident_batches/`, `src/etl/incidents.py`)
-- Runs separately **after** the initial batch completes.
-- Handles late lab results, bill corrections, incremental patient city updates, idempotent payment replays, and isolated corrupt-bill failure testing.
+### Mission C – MySQL Healthcare Data Warehouse
+- Design a relational healthcare database.
+- Create 11 relational tables.
+- Implement primary and foreign key constraints.
+- Create indexes for improved query performance.
+- Develop an Entity Relationship Diagram.
+- Prepare a data dictionary.
+- Implement transaction-based warehouse loading.
 
-### Output Layer (`outputs/`)
-- Stores cleaned, deduplicated, and post-incident updated tables ready for downstream analytics and reporting.
+### Mission D – Modular Python ETL Pipeline
+- Develop reusable Python ETL components.
+- Implement data extraction and transformation.
+- Organize loading operations into modular workflows.
+- Support automated data processing.
 
-## 5. Dataset Scope (Initial Raw Batch)
+### Mission E – Patient Journey and Reconciliation
+- Analyze patient journeys across healthcare datasets.
+- Integrate relevant operational records.
+- Reconcile patient and transaction information.
+- Identify inconsistencies across datasets.
 
-The initial raw batch consists of 10 operational CSV files (including deliberate data quality defects) spanning September–December 2026:
+### Mission F – Data Quality Framework
+- Implement data quality validation.
+- Check completeness and consistency.
+- Identify duplicate and missing records.
+- Support reliable data processing.
 
-| Dataset | Raw Row Count |
-|---|---:|
-| `patient_master.csv` | 5,272 |
-| `appointments.csv` | 8,530 |
-| `visits.csv` | 6,500 |
-| `lab_orders.csv` | 6,500 |
-| `prescriptions.csv` | 7,444 |
-| `pharmacy_dispensing.csv` | 7,037 |
-| `bills.csv` | 6,515 |
-| `payments.csv` | 6,863 |
-| `admissions_discharge.csv` | 829 |
-| `department_master.csv` | 9 |
+### Mission G – SQL Business Intelligence
+Develop SQL analytics for:
+- Daily appointment analysis.
+- Appointment-to-visit conversion.
+- Patient waiting-time analysis.
+- Consultation duration.
+- Daily billing revenue.
+- Bill and payment reconciliation.
+- Laboratory turnaround time.
+- Inpatient admission summaries.
+- Pending laboratory orders.
+- Patient revisit analysis.
+- Prescribed versus dispensed medicines.
+- Department operational scorecards.
 
-## 6. Assigned Workstreams
+### Mission H – Management Dashboard
+- Develop management dashboard components.
+- Visualize healthcare operational indicators.
+- Monitor hospital performance.
+- Present analytical insights for management decisions.
 
-| Workstream | Contribution |
+## 6. Healthcare Datasets
+
+The project processes the following healthcare datasets:
+
+| Dataset | Description |
 |---|---|
-| Modular Python ETL Pipeline | Built `extract.py`, `transform.py`, `load.py`, `incidents.py`, and CLI orchestrator `pipeline.py` configured via `config/pipeline.yaml` |
-| Data Quality (DQ) Framework | Built reusable checks (`checks.py`) and quarantine/audit logging (`quarantine.py`) with `dq_summary.jsonl` |
-| Incident Batch Handling | Implemented upsert-by-key logic, idempotent payment replay, and isolated non-numeric bill failure testing |
-| Testing & Version Control | Added `pytest` unit tests (`tests/test_dq_rules.py`) and pushed structured commits to GitHub |
+| Patient Master | Patient demographic and registration information |
+| Department Master | Hospital department details |
+| Appointments | Appointment records |
+| Visits | Patient consultation records |
+| Lab Orders | Laboratory test information |
+| Prescriptions | Prescribed medicine information |
+| Pharmacy Dispensing | Medicine dispensing records |
+| Admissions and Discharge | Inpatient admission information |
+| Bills | Healthcare billing records |
+| Payments | Payment transactions |
 
-## 7. Incident Batch Workflows
+**Data Privacy:** Original healthcare source datasets and potentially sensitive patient information are excluded from this repository.
 
-All 5 incident batches are executed separately after `--mode initial`:
+## 7. Data Warehouse Design
 
-| Incident File | Processing Logic |
-|---|---|
-| `lab_orders_late_result.csv` | Upsert pending lab record by `lab_order_id` and `updated_at` |
-| `bills_correction.csv` | Upsert revised bill by `bill_id` and `updated_at` (with balance recalculation support) |
-| `patient_master_incremental.csv` | Update patient `city` using composite key `source_system + patient_id` and `updated_at` |
-| `payments_replay.csv` | Replay previously delivered payment rows idempotently (duplicates quarantined, no double-counting) |
-| `bills_failure_test.csv` | Isolated non-numeric amount test; corrupt rows quarantined without corrupting production outputs |
+The relational MySQL warehouse consists of 11 tables:
 
-## 8. Data Quality and Validation
+1. Patient
+2. Department
+3. Doctor
+4. Appointment
+5. Visit
+6. Lab_Order
+7. Prescription
+8. Pharmacy_Dispensing
+9. Admission
+10. Bill
+11. Payment
 
-Implemented and targeted DQ validations include:
+The warehouse uses surrogate primary keys, source identifiers, foreign key relationships, and indexes.
 
-- Exact duplicate detection and removal (`WARN` quarantine).
-- Null or blank primary/composite key rejection (`ERROR` quarantine).
-- Cross-source `patient_id` collision detection without automatic merging (`WARN` quarantine).
-- Unknown `department_id` validation against `department_master.csv`.
-- Non-numeric amount detection and quarantine during failure testing (`ERROR` quarantine).
-- Idempotent `transaction_ref` deduplication during payment replay (`WARN` quarantine).
-- Structured JSONL audit logging (`quarantine/dq_summary.jsonl`) with UTC timestamps, rule names, severities, and row counts.
+### Supporting Documentation
+- `documentation/data_dictionary.md`
+- `documentation/er_diagram.md`
 
-## 9. Repository Structure
+## 8. Repository Structure
 
 ```text
 Healthcare-Operations-Patient-Journey-Intelligence-Platform/
 │
-├── .gitignore
 ├── README.md
-├── requirements.txt
 ├── config/
-│   └── pipeline.yaml
-├── data/
-│   ├── raw/                  # Initial 10 CSV files (gitignored)
-│   └── incident_batches/     # 5 incident batch CSVs (gitignored)
-├── docs/
-├── outputs/                  # Cleaned tables generated by pipeline (gitignored)
-├── quarantine/               # Rejected rows & dq_summary.jsonl (gitignored)
 ├── src/
-│   ├── __init__.py
-│   ├── pipeline.py
-│   ├── dq/
-│   │   ├── __init__.py
-│   │   ├── checks.py
-│   │   └── quarantine.py
-│   └── etl/
-│       ├── __init__.py
-│       ├── extract.py
-│       ├── transform.py
-│       ├── load.py
-│       └── incidents.py
-└── tests/
-    └── test_dq_rules.py
+├── tests/
+│
+└── CarePoint_Healthcare_Data_Engineering/
+    ├── documentation/
+    │   ├── data_dictionary.md
+    │   ├── data_quality_report.csv
+    │   └── er_diagram.md
+    │
+    ├── sql/
+    │   ├── schema.sql
+    │   └── mission_g_*.sql
+    │
+    ├── src/
+    │   ├── data_profiling.py
+    │   └── load_warehouse.py
+    │
+    └── .gitignore
+```
+
+## 9. Expected Outcomes
+
+- Improved visibility into patient journeys.
+- Better healthcare data consistency.
+- Structured healthcare data storage.
+- Automated data processing.
+- Reliable data quality validation.
+- Appointment and consultation performance analysis.
+- Billing and payment monitoring.
+- Laboratory and pharmacy operational insights.
+- Management-level healthcare reporting.
+
+## 10. Installation and Execution
+
+### Prerequisites
+- Python 3.x
+- MySQL Server
+- Pandas
+- mysql-connector-python
+
+### Clone the repository
+
+```bash
+git clone https://github.com/pavanyadi777-cmd/Healthcare-Operations-Patient-Journey-Intelligence-Platform.git
+```
+
+### Navigate to the project
+
+```bash
+cd Healthcare-Operations-Patient-Journey-Intelligence-Platform/CarePoint_Healthcare_Data_Engineering
+```
+
+### Install dependencies
+
+```bash
+pip install pandas mysql-connector-python
+```
+
+### Create the database
+
+```sql
+CREATE DATABASE carepoint_healthcare;
+```
+
+### Create warehouse tables
+
+```bash
+mysql -u root -p carepoint_healthcare < sql/schema.sql
+```
+
+### Run data profiling
+
+```bash
+python src/data_profiling.py
+```
+
+### Load the warehouse
+
+Place authorized healthcare CSV files in the required local `data/` directory, then run:
+
+```bash
+python src/load_warehouse.py
+```
+
+### Execute SQL analytics
+
+```bash
+mysql -u root -p carepoint_healthcare < sql/mission_g_business_intelligence.sql
+```
+
+**Note:** Healthcare source CSV files are not included in the repository. The data loading workflow requires authorized local source files.
+
+## 11. Learning Outcomes
+
+- Healthcare data engineering.
+- Python and Pandas data processing.
+- Data profiling and data quality management.
+- Relational database design.
+- MySQL and advanced SQL.
+- ETL pipeline development.
+- Patient journey analysis.
+- Data reconciliation.
+- Business intelligence and dashboard development.
+- Version control and collaborative development.
+
+## 12. Future Enhancements
+
+- Cloud-based healthcare data storage.
+- Automated scheduled ETL execution.
+- Advanced patient journey analytics.
+- Predictive healthcare operational analytics.
+- Real-time dashboard integration.
+- Enhanced data governance and monitoring.
+
+## 13. Project Information
+
+**Project Name:** Healthcare Operations – Patient Journey Intelligence Platform
+
+**Domain:** Healthcare Data Engineering and Business Intelligence
+
+**Project Type:** End-to-End Data Engineering and Analytics
+
+**Core Technologies:** Python, Pandas, MySQL, SQL, ETL and BI Tools
